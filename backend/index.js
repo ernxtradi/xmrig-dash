@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
+const path = require("path");
 const axios = require("axios");
 
 const app = express();
@@ -8,11 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 // 🧠 Load miner list (each with host, port, and ID)
-const miners = [
-  { "id": "miner3", "host": "192.168.122.1", "port": 16000 },
-  { "id": "miner1", "host": "192.168.122.1", "port": 16001 },
-  { "id": "miner2", "host": "192.168.100.58", "port": 16002 }
-]
+const miners = JSON.parse(fs.readFileSync(path.join(__dirname, "miners.json"), "utf8"));
 
 console.log(" Loaded miners:", miners.map(m => `${m.id} (${m.host}:${m.port})`).join(", "));
 
